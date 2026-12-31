@@ -4,7 +4,7 @@
 
 This is a working prototype. The source code is private, and this page shows how it works. All data shown is synthetic.
 
-**[Watch the demo (2 min 34 s)](film-rebate-ai-demo.mp4)**
+**[Watch the demo (2 min 28 s)](film-rebate-ai-demo.mp4)**
 
 ![Review queue listing sample costs with their status, clause and confidence](images/review-queue.png)
 
@@ -16,7 +16,8 @@ New Zealand refunds part of what a production spends in the country. To claim it
 
 ```mermaid
 flowchart TD
-    A[Invoices, receipts, deal memos, cost report] --> B[Textract reads the page<br/>Claude extracts the facts]
+    A[Invoices, receipts, deal memos] --> B[Textract reads the page<br/>Claude extracts the facts]
+    R[Cost report] -->|Loads directly| C
     B --> C{Rules test the cost<br/>against the criteria}
     C -->|Clear case| E[Accountant approves<br/>or overrides with a reason]
     C -->|Fact missing| Q[System asks one question]
@@ -39,8 +40,8 @@ The accountant answers, the rules run again, and the cost qualifies with its cla
 
 - **Rules first, model second.** Clear cases are settled by rules, which are cheap, repeatable and easy to audit. Claude is consulted only where the criteria call for judgement.
 - **No clause, no assessment.** An assessment without a cited clause is rejected before anyone sees it.
-- **The model never sets an amount.** Every figure comes from the source document.
-- **Sensitive numbers are redacted.** Tax, bank and passport numbers are removed before any text reaches the model.
+- **The model never sets a figure.** It can suggest an amount it reads from a scanned page, but only the accountant can confirm it.
+- **Sensitive numbers are redacted.** Tax, bank and passport numbers are taken out of documents before Claude reads them.
 - **A person signs off.** Only approved costs reach the claim, and every decision is logged.
 
 ![Audit log entries showing who approved each cost and under which clause](images/audit-log.png)
